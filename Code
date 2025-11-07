@@ -1,0 +1,12 @@
+import torchvision
+from pathlib import Path
+
+# Define a placeholder path for a custom image (replace with your actual image path)
+custom_image_path = Path("data/pizza_steak_sushi/test/pizza/3475871.jpg")
+
+custom_image_uint8 = torchvision.io.read_image(str(custom_image_path))
+print(f"Custom image tensor:\n {custom_image_uint8.shape}")
+print(f"Custom image shape: {custom_image_uint8.shape}")
+print(f"Custom image datatype: {custom_image_uint8.dtype}")
+
+plt.imshow(custom_image_uint8.premute(1 ,2, 0)) 
